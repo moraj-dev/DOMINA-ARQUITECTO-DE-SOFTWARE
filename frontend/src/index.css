@@ -1,0 +1,87 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Estilos personalizados para la aplicación */
+.task-card {
+  transition: transform 0.2s ease-in-out;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+}
+
+.priority-high {
+  border-left: 4px solid #dc3545;
+}
+
+.priority-medium {
+  border-left: 4px solid #ffc107;
+}
+
+.priority-low {
+  border-left: 4px solid #28a745;
+}
+
+.priority-urgent {
+  border-left: 4px solid #6f42c1;
+}
+
+.status-pending {
+  background-color: #f8f9fa;
+}
+
+.status-in_progress {
+  background-color: #fff3cd;
+}
+
+.status-completed {
+  background-color: #d4edda;
+}
+
+.status-cancelled {
+  background-color: #f8d7da;
+}
+
+.overdue {
+  background-color: #f8d7da !important;
+  border-color: #dc3545 !important;
+}
+
+.upcoming {
+  background-color: #fff3cd !important;
+  border-color: #ffc107 !important;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .task-card {
+    margin-bottom: 1rem;
+  }
+}

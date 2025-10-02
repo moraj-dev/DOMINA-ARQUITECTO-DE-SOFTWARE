@@ -1,0 +1,30 @@
+{
+  "name": "domina-quiz-app",
+  "version": "1.0.0",
+  "description": "Aplicación de gestión de usuarios y tareas con microservicios",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:auth\" \"npm run dev:tasks\" \"npm run dev:frontend\"",
+    "dev:auth": "cd microservices/auth-service && npm run dev",
+    "dev:tasks": "cd microservices/tasks-service && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "install:all": "npm install && cd microservices/auth-service && npm install && cd ../tasks-service && npm install && cd ../../frontend && npm install",
+    "build": "cd frontend && npm run build"
+  },
+  "keywords": [
+    "microservices",
+    "react",
+    "nodejs",
+    "mongodb",
+    "jwt"
+  ],
+  "author": "Arq. Daniel Morales Jiménez",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "axios": "^1.12.2",
+    "mongodb": "^6.20.0"
+  }
+}

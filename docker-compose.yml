@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: domina-quiz-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: dominaquiz
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - domina-quiz-network
+
+  auth-service:
+    build: ./microservices/auth-service
+    container_name: domina-quiz-auth
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      MONGODB_URI: mongodb://admin:password123@mongodb:27017/dominaquiz?authSource=admin
+      JWT_SECRET: your-super-secret-jwt-key-change-in-production
+    depends_on:
+      - mongodb
+    networks:
+      - domina-quiz-network
+
+  tasks-service:
+    build: ./microservices/tasks-service
+    container_name: domina-quiz-tasks
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      NODE_ENV: development
+      PORT: 3002
+      MONGODB_URI: mongodb://admin:password123@mongodb:27017/dominaquiz?authSource=admin
+      AUTH_SERVICE_URL: http://auth-service:3001
+    depends_on:
+      - mongodb
+      - auth-service
+    networks:
+      - domina-quiz-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  domina-quiz-network:
+    driver: bridge
